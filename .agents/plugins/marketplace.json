@@ -1,0 +1,20 @@
+{
+  "name": "intrastack",
+  "interface": {
+    "displayName": "Intrastack"
+  },
+  "plugins": [
+    {
+      "name": "intrastack",
+      "source": {
+        "source": "local",
+        "path": "./plugins/intrastack"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

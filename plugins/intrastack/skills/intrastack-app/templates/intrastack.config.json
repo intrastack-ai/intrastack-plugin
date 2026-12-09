@@ -1,0 +1,16 @@
+{
+  "app": "my-service",
+  "name": "my-service",
+  "mainModule": "worker.mjs",
+  "compatibilityDate": "2026-07-01",
+  "bindings": [
+    { "type": "d1", "name": "DB" },
+    { "type": "r2", "name": "STORAGE" }
+  ],
+  "migrations": "migrations",
+  "dataAccess": {
+    "resourceTypes": [
+      { "type": "client", "label": "Client" }
+    ]
+  }
+}

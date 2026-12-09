@@ -1,0 +1,27 @@
+{
+  "name": "intrastack",
+  "owner": {
+    "name": "Intrastack"
+  },
+  "metadata": {
+    "description": "Build, preview, and deploy apps on Intrastack from a coding agent, with npm CLI setup.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "intrastack",
+      "source": "./plugins/intrastack",
+      "description": "Build, preview, and deploy apps on Intrastack from a coding agent, with npm CLI setup.",
+      "version": "0.1.0",
+      "homepage": "https://intrastack.ai",
+      "keywords": [
+        "intrastack",
+        "apps",
+        "deploy",
+        "hosting"
+      ],
+      "category": "Developer Tools",
+      "skills": "./skills"
+    }
+  ]
+}

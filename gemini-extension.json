@@ -1,0 +1,5 @@
+{
+  "name": "intrastack",
+  "version": "0.1.0",
+  "description": "Build, preview, and deploy apps on Intrastack from a coding agent, with npm CLI setup."
+}

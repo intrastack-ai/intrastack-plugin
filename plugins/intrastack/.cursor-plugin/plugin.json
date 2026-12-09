@@ -1,0 +1,19 @@
+{
+  "name": "intrastack",
+  "displayName": "Intrastack",
+  "version": "0.1.0",
+  "description": "Build, preview, and deploy apps on Intrastack from a coding agent, with npm CLI setup.",
+  "author": {
+    "name": "Intrastack"
+  },
+  "homepage": "https://intrastack.ai",
+  "repository": "https://github.com/intrastack-ai/intrastack-plugin",
+  "keywords": [
+    "intrastack",
+    "apps",
+    "deploy",
+    "hosting"
+  ],
+  "category": "Developer Tools",
+  "skills": "./skills/"
+}

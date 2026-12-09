@@ -1,0 +1,26 @@
+{
+  "name": "intrastack",
+  "version": "0.1.0",
+  "description": "Build, preview, and deploy apps on Intrastack from a coding agent, with npm CLI setup.",
+  "author": {
+    "name": "Intrastack"
+  },
+  "skills": "./skills/",
+  "onboardingSkill": "./skills/intrastack-setup/SKILL.md",
+  "interface": {
+    "displayName": "Intrastack",
+    "shortDescription": "Build and deploy apps",
+    "longDescription": "Create, preview, and deploy Intrastack apps from Cursor, Claude Code, Codex, Gemini CLI, Copilot, and other agents. Setup installs the CLI with npm when it is not already installed, then guides browser sign-in.",
+    "developerName": "Intrastack",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://intrastack.ai",
+    "defaultPrompt": [
+      "Set up Intrastack for me.",
+      "Build an app with Intrastack and show me a preview."
+    ]
+  }
+}
