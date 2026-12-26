@@ -7,7 +7,7 @@ description: Set up Intrastack in a coding agent, install its CLI with npm if ne
 
 Handle terminal work for the user. Do not ask them to run mkdir, install a package manager, or type CLI commands.
 
-This skill runs in Cursor, Claude Code, Codex, Gemini CLI, GitHub Copilot, and other Agent Skills hosts such as Windsurf, OpenCode, Cline, Roo Code, Amp, Goose, Kiro, and Zed. macOS, Linux, and Windows are supported. Installing with npm needs Node.js 20 or newer. An `intrastack` command already on PATH does not need Node.js.
+This skill runs in Grok Build (Cursor), Claude Code, Codex, Gemini CLI, GitHub Copilot, and other Agent Skills hosts such as Windsurf, OpenCode, Cline, Roo Code, Amp, Goose, Kiro, and Zed. macOS, Linux, and Windows are supported. Installing with npm needs Node.js 20 or newer. An `intrastack` command already on PATH does not need Node.js.
 
 ## 1. Install the CLI
 

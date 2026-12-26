@@ -1,6 +1,6 @@
 # Intrastack agent plugin
 
-Skills for creating, previewing, and deploying Intrastack apps from Cursor, Claude Code, Codex, Gemini CLI, GitHub Copilot, and other Agent Skills hosts. Setup installs `@intrastack/cli` with npm when `intrastack` is not already on PATH, then guides browser sign-in. Installing the plugin does not download the CLI or sign in by itself.
+Skills for creating, previewing, and deploying Intrastack apps from Grok Build (Cursor), Claude Code, Codex, Gemini CLI, GitHub Copilot, and other Agent Skills hosts. Setup installs `@intrastack/cli` with npm when `intrastack` is not already on PATH, then guides browser sign-in. Installing the plugin does not download the CLI or sign in by itself.
 
 The helper is `skills/intrastack-setup/scripts/intrastack.mjs`. It accepts normal CLI arguments and preserves the working directory. It tries, in order:
 
@@ -38,7 +38,7 @@ copilot plugin install intrastack@intrastack
 npx skills add /absolute/path/to/Intrastack/packaging/plugin --all
 ```
 
-In Cursor, add `packaging/plugin` from Settings → Plugins, or run `npx skills add /absolute/path/to/Intrastack/packaging/plugin -a cursor -g -y`.
+In Grok Build (Cursor), add `packaging/plugin` from Settings → Plugins, or run `npx skills add /absolute/path/to/Intrastack/packaging/plugin -a cursor -g -y`.
 
 Open a new chat after installation. Select **Run setup**, or ask: "Use Intrastack to set me up."
 

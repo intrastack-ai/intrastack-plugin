@@ -28,6 +28,14 @@ no separately connected admin MCP tool is available.
 
 Build apps that deploy through Intrastack (`intrastack deploy`). Do not use third-party deploy tooling.
 
+## App name and thumbnail
+
+When building a new app for a user, give it a custom display name and a
+custom square (1:1) thumbnail that reflects what the app does. Use any app
+name or artwork the user provides. Set the top-level `name` in
+`intrastack.config.json` before the first deploy and configure the image as
+the [bundled app thumbnail](#bundled-app-thumbnail).
+
 ## Hard rules
 
 1. **Runtime entry and packing**: `export default { async fetch(request, env, ctx) { ... } }` in plain `.mjs` / `.js`. The platform does not transpile TypeScript or follow the app import graph. A deploy zip contains only `mainModule`, the CLI-managed `.intrastack` runtime modules, generated `manifest.json`, configured migrations, and configured assets. If the app has application-owned sibling modules, bundle them into one ESM file at `mainModule` before deploy. Keep CLI-managed imports external and preserve Intrastack named exports. `intrastack dev` can resolve unbundled local files that will be absent in production. A static site omits `mainModule`; Intrastack generates the asset runtime and the project does not need a Worker.
@@ -49,6 +57,59 @@ Build apps that deploy through Intrastack (`intrastack deploy`). Do not use thir
 17. **Object search (`searchObjects`)**: Searchable tables need `normalized_title` and `normalized_search_text` columns plus a numbered migration from `searchSchemaSql({ table })` (trigram FTS5 + triggers). Pass `search: { title, text }` on `createObject` / `updateObject` so the SDK fills those columns. Query with `searchObjects(env, request, { query, table, columns })` or a multi-type `types[]` fan-in. Do not create FTS tables in app startup.
 18. **Realtime rooms (`connectRoom`)**: Opt in with `{ "type": "rooms", "name": "ROOMS" }` in `bindings`, then redeploy. Handle browser WebSocket upgrades on an app route (for example `GET /api/rooms/:id/ws`) by returning `connectRoom(env, request, roomId)`. Push server events with `broadcastRoom`, and read who is connected with `getRoomPresence`. Do not construct Durable Object classes, migrations, or namespace IDs. Static sites cannot opt in. WebSocket routes must be handled by the Worker, so keep them off the asset fallthrough (a path containing `/api/` or an `Upgrade: websocket` request).
 19. **Usage and cost**: The owner's billing-period allowance is shared across every app they own. Read [Usage and cost](#usage-and-cost) before adding polling, cron, unindexed queries, per-keystroke writes, file storage, `useAi`, or `sendNotification`.
+
+## Local API
+
+`intrastack deploy` publishes the Worker. `intrastack dev` previews that Worker on your machine. A laptop process stays on the builder's computer, and the hosted Worker calls it through a private tunnel.
+
+Declare the process in `intrastack.config.json`. This block is not deployed:
+
+```json
+"local": {
+  "command": "node server.mjs",
+  "port": 8080
+}
+```
+
+`command` runs in the project directory. `port` is the loopback port Intrastack tunnels (`http://127.0.0.1:<port>`). Deploy the app, then run `intrastack connect`. That command starts `command`, opens the tunnel, and on the first connection deploys once so the hosted Worker receives the local API. Later runs reuse the connection. Keep the terminal open. Ctrl+C stops the local process and the tunnel; the deployed app keeps running.
+
+From the Worker, call a path on that process:
+
+```js
+import { fetchLocalApi, LocalApiError } from "./.intrastack/sdk.mjs";
+
+const response = await fetchLocalApi(env, "/health");
+```
+
+`fetchLocalApi` accepts an absolute path, not a URL. A missing connection throws `LocalApiError` with `local_api_not_configured`. A laptop that is asleep or disconnected throws `local_api_offline`. HTTP responses from the local process, including 4xx and 5xx, are returned as-is. The saved origin cannot be changed after the first connection.
+
+`intrastack connect local --app <slug> http://127.0.0.1:<port>` tunnels a server that is already running. It does not start `local.command`.
+
+## Python Workers
+
+Add a `python` list to `intrastack.config.json`. `mainModule` stays for JavaScript and is optional when a Python worker declares routes.
+
+```json
+"python": [
+  { "name": "analysis", "binding": "ANALYSIS", "main": "python/analysis/main.py", "routes": ["/api/analysis/*"] }
+]
+```
+
+Python handlers live under `python/<name>/`. Put a `pyproject.toml` beside the entry file to vendor PyPI packages. Only pure Python packages and Pyodide builds such as numpy work. `intrastack init --python`, `intrastack dev`, and `intrastack deploy` download the packaging tools; do not install Python, uv, or Wrangler yourself.
+
+```python
+import numpy as np
+from intrastack import Response, mcp_tool, create_object
+
+@mcp_tool(name="forecast", description="Forecast sales", input_schema={"type": "object"})
+async def forecast(args, ctx):
+    return {"mean": float(np.mean(args["values"]))}
+
+async def fetch(request, ctx):
+    return Response.json({"user": ctx.user.email})
+```
+
+Python is reached by route, or from JavaScript with `env.ANALYSIS.fetch(request)`. The Python SDK mirrors the JavaScript helpers: `create_object`, `use_ai`, `emit_event`, `send_notification`, rooms, roles, metering, and local API. Declaration metadata must be inline literals. `use_ai` tools must be named module-level `@ai_tool` functions. `connect_room` returns a marker and JavaScript completes the WebSocket upgrade. When assets are configured, Python routes must be under `/api/`. Python workers receive only `DB` and `STORAGE`; declared secrets arrive on `ctx.secrets`.
 
 ## Existing static sites
 
@@ -950,6 +1011,7 @@ If a storage tool reports an unknown view, redeploy with `intrastack deploy` and
 - [ ] Polling, cron, queries, writes, and object access fit the monthly budgets in Usage and cost
 - [ ] Preview locally with `intrastack dev`
 - [ ] Deploy via `intrastack deploy` (live URL can take up to 30 seconds to update)
+- [ ] If the Worker calls a laptop process, set `local` and run `intrastack connect` after deploy
 
 ## Custom share previews
 

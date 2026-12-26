@@ -13,7 +13,7 @@
       "interface": {
         "displayName": "Intrastack",
         "shortDescription": "Build and deploy apps",
-        "longDescription": "Create, preview, and deploy Intrastack apps from Cursor, Claude Code, Codex, Gemini CLI, Copilot, and other agents. Setup installs the CLI with npm when it is not already installed, then guides browser sign-in.",
+        "longDescription": "Create, preview, and deploy Intrastack apps from Grok Build (Cursor), Claude Code, Codex, Gemini CLI, Copilot, and other agents. Setup installs the CLI with npm when it is not already installed, then guides browser sign-in.",
         "developerName": "Intrastack",
         "category": "Developer Tools",
         "capabilities": ["Read", "Write"],

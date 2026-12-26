@@ -6,14 +6,6 @@ Repository: https://github.com/intrastack-ai/intrastack-plugin
 
 ## Install the plugin
 
-### Cursor
-
-```bash
-npx skills add intrastack-ai/intrastack-plugin -a cursor -g -y
-```
-
-Cursor also installs this from Settings, Plugins, Add marketplace, using the GitHub repository. Setup installs @intrastack/cli with npm when the command is not already on PATH.
-
 ### Claude Code
 
 ```bash
@@ -22,6 +14,14 @@ claude plugin install intrastack@intrastack
 ```
 
 Setup installs @intrastack/cli with npm when the command is not already on PATH.
+
+### Grok Build (Cursor)
+
+```bash
+npx skills add intrastack-ai/intrastack-plugin -a cursor -g -y
+```
+
+Grok Build (Cursor) also installs this from Settings, Plugins, Add marketplace, using the GitHub repository. Setup installs @intrastack/cli with npm when the command is not already on PATH.
 
 ### Codex
 
